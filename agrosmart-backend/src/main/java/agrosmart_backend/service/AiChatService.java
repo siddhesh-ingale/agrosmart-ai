@@ -343,7 +343,6 @@ public class AiChatService {
         """.formatted(historyText, userMessage);
 
         String response = geminiService.generateResponse(prompt);
-
         ChatMessage chatMessage = ChatMessage.builder()
                 .user(user)
                 .message(userMessage)

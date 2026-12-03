@@ -11,18 +11,18 @@ import org.springframework.stereotype.Service;
 public class GeminiService {
 
     private final Client client;
+    @Value("${gemini.model}")
+    private String model;
 
-    public GeminiService(
-            @Value("${gemini.api.key}") String apiKey) {
-
+    public GeminiService( @Value("${gemini.key}") String apiKey) {
         this.client = Client.builder()
                 .apiKey(apiKey)
                 .build();
     }
 
     // Existing text-based Gemini method
-    public String generateResponse(String prompt) {
-        GenerateContentResponse response = client.models.generateContent("gemini-3.5-flash-lite", prompt, null);
+    public String generateResponse(String prompt ){
+        GenerateContentResponse response = client.models.generateContent( model, prompt, null);
         return response.text();
     }
 

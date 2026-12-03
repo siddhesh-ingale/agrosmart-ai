@@ -17,8 +17,6 @@ public class AiController {
 
     @GetMapping("/test")
     public String testGemini() {
-        return geminiService.generateResponse(
-                "Explain in one simple sentence why soil health is important for farmers."
-        );
+        return geminiService.generateResponse("Explain in one simple sentence why soil health is important for farmers.");
     }
 }

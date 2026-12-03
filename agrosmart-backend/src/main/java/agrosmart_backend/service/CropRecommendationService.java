@@ -17,7 +17,6 @@ public class CropRecommendationService {
 
     public CropRecommendationResponse recommendCrop(CropRecommendationRequest request) {
         String prompt = """
-                
                 You are an expert agricultural advisor.
 
                 Analyze the following farmer and environmental conditions:
