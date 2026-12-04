@@ -2,45 +2,17 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-
-const API_URL = "http://localhost:8080/api/v1/ai";
-
-/*
-|--------------------------------------------------------------------------
-| Convert Gemini heading styles into normal Markdown headings
-|--------------------------------------------------------------------------
-|
-| Gemini may return:
-|
-| ***Symptoms***
-| **Treatment**
-|
-| We convert those standalone lines to:
-|
-| ### Symptoms
-| ### Treatment
-|
-|--------------------------------------------------------------------------
-*/
+import API_BASE_URL from "../config/api.js";
 
 function normalizeMarkdown(text) {
     if (!text) return "";
-
     return text
-        .replace(
-            /^\s*\*\*\*(.+?)\*\*\*\s*$/gm,
-            "### $1"
-        )
-        .replace(
-            /^\s*\*\*(.+?)\*\*\s*$/gm,
-            "### $1"
-        );
+        .replace( /^\s*\*\*\*(.+?)\*\*\*\s*$/gm,"### $1" )
+        .replace( /^\s*\*\*(.+?)\*\*\s*$/gm, "### $1");
 }
 
 /*
-|--------------------------------------------------------------------------
 | Markdown UI
-|--------------------------------------------------------------------------
 */
 
 const markdownComponents = {
@@ -291,7 +263,7 @@ export default function AIChat() {
 
         try {
             const response = await fetch(
-                `${API_URL}/chat/history`,
+                `${API_BASE_URL}/ai/chat/history`,
                 {
                     method: "GET",
                     headers: {
@@ -395,9 +367,7 @@ export default function AIChat() {
     };
 
     /*
-    |--------------------------------------------------------------------------
     | NEW CHAT
-    |--------------------------------------------------------------------------
     */
 
     const newChat = () => {
@@ -428,9 +398,7 @@ export default function AIChat() {
     ]);
 
     /*
-    |--------------------------------------------------------------------------
     | SEND MESSAGE
-    |--------------------------------------------------------------------------
     */
 
     const sendMessage = async () => {
@@ -458,9 +426,7 @@ export default function AIChat() {
         setTypingMessageId(null);
 
         /*
-        |--------------------------------------------------------------------------
         | NEW CHAT
-        |--------------------------------------------------------------------------
         */
 
         if (!selectedChat) {
@@ -486,7 +452,7 @@ export default function AIChat() {
 
             try {
                 const response = await fetch(
-                    `${API_URL}/chat`,
+                    `${API_URL}/ai/chat`,
                     {
                         method: "POST",
 
@@ -583,23 +549,16 @@ export default function AIChat() {
                  */
                 setTypingMessageId(aiMessage.id);
             } catch (error) {
-                console.error(
-                    "AI chat error:",
-                    error
-                );
+                console.error( "AI chat error:", error );
 
                 const errorMessage = {
                     id: `error-${Date.now()}`,
-
                     type: "ai",
-
-                    text:
-                        "Sorry, I couldn't process your request right now. Please try again.",
+                    text:"Sorry, I couldn't process your request right now. Please try again.",
                 };
 
                 setSelectedChat((prev) => ({
                     ...prev,
-
                     messages: [
                         ...(prev?.messages || []),
                         errorMessage,

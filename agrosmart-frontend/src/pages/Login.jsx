@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import API_BASE_URL from "../config/api.js";
 
 export default function Login() {
 
@@ -26,7 +27,7 @@ export default function Login() {
         try {
 
             const response = await fetch(
-                "http://localhost:8080/api/v1/auth/login",
+                `${API_BASE_URL}/auth/login`,
                 {
                     method: "POST",
 

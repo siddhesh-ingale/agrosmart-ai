@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import API_BASE_URL from "../config/api.js";
 
 export default function DiseaseDetection() {
     const navigate = useNavigate();
@@ -108,7 +109,7 @@ export default function DiseaseDetection() {
             formData.append("cropName", cropName.trim());
 
             const response = await fetch(
-                "http://localhost:8080/api/v1/disease/detect",
+                `${API_BASE_URL}/disease/detect`,
                 {
                     method: "POST",
                     headers: {

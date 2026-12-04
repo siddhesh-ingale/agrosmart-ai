@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import API_BASE_URL from "../config/api.js";
 
 const NUMERIC_FIELDS = [
     "nitrogen",
@@ -145,7 +146,7 @@ export default function CropRecommendation() {
             );
 
             const response = await fetch(
-                "http://localhost:8080/api/v1/crops/recommend",
+                `${API_BASE_URL}/crops/recommend`,
                 {
                     method: "POST",
                     headers: {

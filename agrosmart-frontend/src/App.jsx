@@ -51,61 +51,34 @@ export default function App() {
     return (
 
         <Routes>
-
-            {/* ================================= */}
             {/* PUBLIC HOME */}
-            {/* ================================= */}
+            <Route path="/" element={<Home />} />
+            <Route path="/home" element={<Home />} />
 
-            <Route
-                path="/"
-                element={<Home />}
-            />
-
-            <Route
-                path="/home"
-                element={<Home />}
-            />
-
-
-            {/* ================================= */}
             {/* AUTH */}
-            {/* ================================= */}
+            <Route path="/login" element={<Login />} />
 
-            <Route
-                path="/login"
-                element={<Login />}
-            />
-
-            <Route
-                path="/register"
-                element={<Register />}
-            />
-
+            <Route path="/register" element={<Register />} />
 
             {/* ================================= */}
             {/* PROTECTED TOOLS */}
             {/* ================================= */}
 
-            <Route
-                path="/crop-recommendation"
-                element={
+            <Route path="/crop-recommendation" element={
                     <ProtectedRoute>
                         <CropRecommendation />
                     </ProtectedRoute>
                 }
             />
 
-            <Route
-                path="/disease-detection"
-                element={
+            <Route path="/disease-detection" element={
                     <ProtectedRoute>
                         <DiseaseDetection />
                     </ProtectedRoute>
                 }
             />
 
-            <Route
-                path="/ai-chat"
+            <Route path="/ai-chat"
                 element={
                     <ProtectedRoute>
                         <AIChat />
@@ -113,14 +86,8 @@ export default function App() {
                 }
             />
 
-
-            {/* ================================= */}
             {/* UNKNOWN ROUTE */}
-            {/* ================================= */}
-
-            <Route
-                path="*"
-                element={
+            <Route path="*" element={
                     <Navigate
                         to="/"
                         replace

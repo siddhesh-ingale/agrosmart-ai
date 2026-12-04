@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import API_BASE_URL from "../config/api.js";
 
 export default function Register() {
     const navigate = useNavigate();
@@ -33,7 +34,7 @@ export default function Register() {
 
         try {
             const response = await fetch(
-                "http://localhost:8080/api/v1/auth/register",
+                `${API_BASE_URL}/auth/register`,
                 {
                     method: "POST",
                     headers: {
