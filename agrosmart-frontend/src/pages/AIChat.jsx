@@ -452,7 +452,7 @@ export default function AIChat() {
 
             try {
                 const response = await fetch(
-                    `${API_URL}/ai/chat`,
+                    `${API_BASE_URL}/ai/chat`,
                     {
                         method: "POST",
 
